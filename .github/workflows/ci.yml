@@ -1,0 +1,67 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10' # بناءً على استخدام FastAPI
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      # ملاحظة: يمكنك تفعيل الفحص والاختبار إذا كان لديك pytest و flake8
+      # - name: Lint code
+      #   run: |
+      #     pip install flake8
+      #     flake8 .
+
+      # - name: Run tests
+      #   run: |
+      #     pip install pytest
+      #     pytest
+
+      - name: Build Docker Image
+        run: docker build -t hr-system:${{ github.sha }} .
+
+  deploy_dev:
+    name: Deploy to Development
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/dev'
+    steps:
+      - name: Deploy to Dev Server
+        run: |
+          echo "🚀 Deploying to Development Environment..."
+          # هنا يمكنك إضافة أوامر النشر الخاصة بسيرفر التطوير
+          # مثل الاتصال عبر SSH وتشغيل docker-compose
+
+  deploy_prod:
+    name: Deploy to Production
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy to Prod Server
+        run: |
+          echo "🚀 Deploying to Production Environment..."
+          # هنا يمكنك إضافة أوامر النشر الخاصة بسيرفر الإنتاج
+          # مثل الاتصال عبر SSH وتشغيل docker-compose

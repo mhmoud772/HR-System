@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إدارة الموظفين</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Tajawal:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d4dae7",
+                        "surface-tint": "#732ee4",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "primary-fixed": "#eaddff",
+                        "surface-container-high": "#e2e8f5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001c39",
+                        "outline-variant": "#ccc3d8",
+                        "surface-variant": "#dce3f0",
+                        "on-surface": "#151c25",
+                        "secondary": "#0060ac",
+                        "surface-container": "#e7eefb",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#dce3f0",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-low": "#eef4ff",
+                        "primary-container": "#7c3aed",
+                        "on-surface-variant": "#4a4455",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "tertiary": "#7d3d00",
+                        "on-background": "#151c25",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#ede0ff",
+                        "primary": "#630ed4",
+                        "primary-fixed-dim": "#d2bbff",
+                        "inverse-on-surface": "#eaf1fe",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#a15100",
+                        "on-secondary-fixed-variant": "#004883",
+                        "inverse-primary": "#d2bbff",
+                        "inverse-surface": "#2a313b",
+                        "secondary-fixed": "#d4e3ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "outline": "#7b7487",
+                        "on-primary-fixed": "#25005a",
+                        "background": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary-container": "#003c70",
+                        "secondary-container": "#64a8fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Tajawal", "Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Tajawal", "Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Tajawal", "Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+        }
+    </style>
+</head>
+<body class="flex min-h-screen rtl">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col fixed right-0 top-0 h-full w-64 border-l-0 bg-surface-container-low p-4 gap-4 rtl">
+<div class="mb-8">
+<h1 class="text-lg font-black text-primary font-headline">نظام إدارة الموارد البشرية</h1>
+<p class="text-xs font-medium text-on-surface-variant font-label mt-1">المحرر الرقمي</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab -->
+<a class="flex items-center flex-row-reverse gap-3 bg-surface-container-lowest text-primary rounded-xl p-3 shadow-[0px_4px_12px_rgba(21,28,37,0.04)] font-label font-medium transition-all transform translate-x-1" href="/employees">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>إدارة الموظفين</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center flex-row-reverse gap-3 text-on-surface-variant p-3 hover:bg-primary-fixed/20 rounded-xl transition-all font-label font-medium" href="/attendance">
+<span class="material-symbols-outlined">fingerprint</span>
+<span>نظام الحضور</span>
+</a>
+<a class="flex items-center flex-row-reverse gap-3 text-on-surface-variant p-3 hover:bg-primary-fixed/20 rounded-xl transition-all font-label font-medium" href="/">
+<span class="material-symbols-outlined">dashboard</span>
+<span>لوحة التحكم</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a class="flex items-center flex-row-reverse gap-3 text-on-surface-variant p-3 mt-4 hover:bg-error-container/20 hover:text-error rounded-xl transition-all font-label font-medium" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>تسجيل الخروج</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:mr-64 relative min-h-screen">
+<!-- TopNavBar -->
+<header class="flex flex-row-reverse justify-between items-center px-8 h-16 w-full bg-surface/80 backdrop-blur-xl docked top-0 z-50 sticky shadow-[0px_2px_8px_rgba(21,28,37,0.02)]">
+<div class="text-xl font-bold text-primary font-headline tracking-tight">إدارة الموظفين</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="صورة الملف الشخصي للمشرف" class="w-8 h-8 rounded-full border border-outline-variant/30 ml-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCTSq1emySIcKHWIyrtRSASd9D51jIPkfgKzU9sWcYHEwfxHNWB40URI2cZa_WdlX5uQeaZcZ56peT_RUSIe3EmG0cP7IPYrbY6Rnj9ZFeOUQIUWhkJAoMu4XO_UA_zzCWQCUHboaGc-hPzCGsMxdnOy9O02Ap1foZ6L_J7EuagUaUCCwc-6UM9Mh2Hvbo9QEOK8_BnV86YePDLRPuvyzvrLu_FT8fD8VcBF93KArj8G8Hn0KloAav6vLVQJVke-kF_9TYcYNYzQU"/>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 space-y-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Add New Employee Form -->
+<section class="lg:col-span-1 bg-surface-container-low rounded-xl p-6 relative overflow-hidden h-fit">
+<h2 class="text-lg font-bold text-on-surface font-headline mb-6 tracking-tight">إضافة موظف جديد</h2>
+<form id="addEmployeeForm" class="space-y-5">
+<div>
+<label class="block text-xs font-medium text-on-surface-variant font-label uppercase tracking-wider mb-2">الاسم الكامل</label>
+<input id="full_name" required class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-lg px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary/10 transition-all font-body placeholder-on-surface-variant/50" placeholder="أدخل الاسم" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant font-label uppercase tracking-wider mb-2">المسمى الوظيفي</label>
+<input id="job_title" required class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-lg px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary/10 transition-all font-body placeholder-on-surface-variant/50" placeholder="مثال: مطور برمجيات" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant font-label uppercase tracking-wider mb-2">القسم</label>
+<select id="department" class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-lg px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary/10 transition-all font-body appearance-none">
+<option>الهندسة</option>
+<option>الموارد البشرية</option>
+<option>التسويق</option>
+<option>المبيعات</option>
+<option>المالية</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant font-label uppercase tracking-wider mb-2">الراتب</label>
+<div class="relative">
+<input id="salary" required class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-lg pl-12 pr-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary/10 transition-all font-body" placeholder="0" type="number"/>
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label text-sm">ر.س</span>
+</div>
+</div>
+<button type="submit" class="w-full mt-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full py-3 px-6 font-label font-medium shadow-sm hover:opacity-90 transition-opacity">
+                            إضافة موظف
+                        </button>
+</form>
+</section>
+<!-- Employee List -->
+<section class="lg:col-span-2">
+<h2 class="text-lg font-bold text-on-surface font-headline mb-6 tracking-tight">قائمة الموظفين</h2>
+<div class="space-y-4">
+{% for employee in employees %}
+<!-- Employee Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 flex items-center justify-between hover:bg-surface-bright transition-colors shadow-[0px_4px_12px_rgba(21,28,37,0.02)]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-lg font-headline">
+                                    {{ employee.full_name[0] }}
+                                </div>
+<div>
+<h3 class="text-base font-bold text-on-surface font-headline">{{ employee.full_name }}</h3>
+<p class="text-sm text-on-surface-variant font-body">{{ employee.job_title }} • {{ employee.department }}</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right hidden sm:block">
+<p class="text-xs text-on-surface-variant font-label uppercase tracking-wider mb-1">الراتب</p>
+<p class="text-sm font-medium text-on-surface">{{ employee.salary }} ر.س</p>
+</div>
+<button onclick="deleteEmployee({{ employee.id }})" class="p-2 text-error hover:bg-error-container/50 rounded-full transition-colors" title="حذف">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+{% else %}
+<p class="text-on-surface-variant">لا يوجد موظفين حالياً.</p>
+{% endfor %}
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+    document.getElementById('addEmployeeForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData();
+        formData.append('full_name', document.getElementById('full_name').value);
+        formData.append('job_title', document.getElementById('job_title').value);
+        formData.append('department', document.getElementById('department').value);
+        formData.append('salary', document.getElementById('salary').value);
+
+        try {
+            const res = await fetch('/api/employees', {
+                method: 'POST',
+                body: formData
+            });
+            if(res.ok) {
+                window.location.reload();
+            }
+        } catch(err) {
+            console.error("Error adding employee", err);
+        }
+    });
+
+    async function deleteEmployee(id) {
+        if(confirm("هل أنت متأكد من حذف هذا الموظف؟")) {
+            try {
+                const res = await fetch('/api/employees/' + id, {
+                    method: 'DELETE'
+                });
+                if(res.ok) {
+                    window.location.reload();
+                }
+            } catch(err) {
+                console.error("Error deleting employee", err);
+            }
+        }
+    }
+</script>
+</body></html>

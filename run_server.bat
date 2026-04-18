@@ -1,0 +1,9 @@
+@echo off
+echo Setting up virtual environment...
+python -m venv venv
+echo Activating virtual environment and installing dependencies...
+call venv\Scripts\activate
+pip install -r requirements.txt
+echo Starting server on port 8003...
+echo Please do not close this window while you are using the app!
+uvicorn main:app --host 127.0.0.1 --port 8003

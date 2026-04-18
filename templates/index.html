@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>نظام إدارة الموارد البشرية - لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Tajawal:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d4dae7",
+                        "surface-tint": "#732ee4",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "primary-fixed": "#eaddff",
+                        "surface-container-high": "#e2e8f5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001c39",
+                        "outline-variant": "#ccc3d8",
+                        "surface-variant": "#dce3f0",
+                        "on-surface": "#151c25",
+                        "secondary": "#0060ac",
+                        "surface-container": "#e7eefb",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#dce3f0",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-low": "#eef4ff",
+                        "primary-container": "#7c3aed",
+                        "on-surface-variant": "#4a4455",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "tertiary": "#7d3d00",
+                        "on-background": "#151c25",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#ede0ff",
+                        "primary": "#630ed4",
+                        "primary-fixed-dim": "#d2bbff",
+                        "inverse-on-surface": "#eaf1fe",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#a15100",
+                        "on-secondary-fixed-variant": "#004883",
+                        "inverse-primary": "#d2bbff",
+                        "inverse-surface": "#2a313b",
+                        "secondary-fixed": "#d4e3ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "outline": "#7b7487",
+                        "on-primary-fixed": "#25005a",
+                        "background": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary-container": "#003c70",
+                        "secondary-container": "#64a8fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Tajawal", "sans-serif"],
+                        "body": ["Tajawal", "sans-serif"],
+                        "label": ["Tajawal", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #630ed4, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex overflow-hidden">
+<!-- SideNavBar Component -->
+<nav class="hidden md:flex flex-col h-full w-64 border-l-0 tonal-layering bg-surface-container-low fixed right-0 top-0 z-40 p-4 gap-4 rtl">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary shadow-[0px_12px_32px_rgba(21,28,37,0.06)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-violet-700 font-headline leading-tight tracking-tight">نظام إدارة الموارد البشرية</h1>
+<p class="text-xs text-on-surface-variant font-medium">المحرر الرقمي</p>
+</div>
+</div>
+<a href="/employees" class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl py-3 px-4 font-bold text-sm shadow-[0px_12px_32px_rgba(21,28,37,0.06)] hover:opacity-90 transition-opacity flex items-center justify-center gap-2 mb-4">
+<span class="material-symbols-outlined text-sm">add</span>
+            إضافة موظف جديد
+        </a>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center flex-row-reverse gap-3 text-slate-600 dark:text-slate-400 p-3 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-all rounded-xl" href="/employees">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium font-label">إدارة الموظفين</span>
+</a>
+<a class="flex items-center flex-row-reverse gap-3 text-slate-600 dark:text-slate-400 p-3 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-all rounded-xl" href="/attendance">
+<span class="material-symbols-outlined">fingerprint</span>
+<span class="text-sm font-medium font-label">نظام الحضور</span>
+</a>
+<a class="flex items-center flex-row-reverse gap-3 bg-white dark:bg-slate-900 text-violet-700 dark:text-violet-300 rounded-xl p-3 shadow-sm active:translate-x-1" href="/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm font-medium font-label">لوحة التحكم</span>
+</a>
+</div>
+<div class="mt-auto">
+<a class="flex items-center flex-row-reverse gap-3 text-slate-600 dark:text-slate-400 p-3 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium font-label">تسجيل الخروج</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen md:mr-64 relative overflow-y-auto">
+<!-- TopNavBar Component -->
+<header class="flex flex-row-reverse justify-between items-center px-8 h-16 w-full docked full-width top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl no-border tonal-shift-bg shadow-sm dark:shadow-none sticky">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-500 hover:text-violet-700 transition-colors cursor-pointer text-xl">search</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="relative text-slate-500 hover:text-violet-700 transition-colors scale-95 active:duration-150 p-2 rounded-full hover:bg-slate-100">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-slate-500 hover:text-violet-700 transition-colors scale-95 active:duration-150 p-2 rounded-full hover:bg-slate-100">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/15">
+<img alt="صورة الملف الشخصي للمشرف" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADDDBJryIrqHAd9JRB78UbtCTauah4X0Rd6WLQ7A2yTd7hJNx_A3n4MWDYqw9DoLR1enmgHklq0gWYiX1N7CaG4ntHhi2xAlskXM8iy_KRKATnYMfV9kbf6Bl13BFaoqGTlUwWfEZQra60SKLtC9lnLRWnyqeGNwS5sr5TSICEgNG5koruplvhtrmUNG_L9KECRviPJbVaPcpt_naMOG-ukZn5KYtTYyLkL3goccRKsgg5Zfd0Q-C-o5FwJ_Zzq_d49gzmzzBK7G8"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-8 max-w-7xl mx-auto w-full flex flex-col gap-8">
+<!-- Header -->
+<div class="flex justify-between items-end">
+<div>
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-wider mb-1">نظرة عامة</p>
+<h2 class="text-3xl font-bold font-headline text-on-surface tracking-tight">لوحة التحكم</h2>
+</div>
+<div class="text-sm text-on-surface-variant bg-surface-container-lowest px-4 py-2 rounded-lg border border-outline-variant/15">
+                    آخر تحديث: الآن
+                </div>
+</div>
+<!-- Metric Cards (Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Employees -->
+<div class="bg-surface-container-lowest rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[140px] border border-outline-variant/15 hover:shadow-[0px_12px_32px_rgba(21,28,37,0.06)] transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+</div>
+<div>
+<p class="text-sm text-on-surface-variant font-medium mb-1">عدد الموظفين</p>
+<p class="text-3xl font-bold text-on-surface font-headline tracking-tight">{{ employee_count }}</p>
+</div>
+</div>
+<!-- Active Employees -->
+<div class="bg-surface-container-lowest rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[140px] border border-outline-variant/15 hover:shadow-[0px_12px_32px_rgba(21,28,37,0.06)] transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+</div>
+</div>
+<div>
+<p class="text-sm text-on-surface-variant font-medium mb-1">الموظفين النشطين (اليوم)</p>
+<div class="flex items-end gap-2">
+<p class="text-3xl font-bold text-on-surface font-headline tracking-tight">{{ employee_count }}</p>
+</div>
+</div>
+</div>
+<!-- System Status -->
+<div class="bg-gradient-to-br from-primary to-primary-container rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[140px] text-on-primary shadow-[0px_12px_32px_rgba(21,28,37,0.06)]">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-full -mr-16 -mt-16"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="relative z-10">
+<p class="text-sm text-primary-fixed font-medium mb-1">حالة النظام</p>
+<p class="text-2xl font-bold font-headline tracking-tight">متصل ويعمل بكفاءة</p>
+</div>
+</div>
+</div>
+<!-- Complex Section: Charts & Activity -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Overview Chart Area -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/15 flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold font-headline text-on-surface">إحصائيات الحضور اليوم</h3>
+</div>
+<div class="flex-1 rounded-lg bg-surface-container-low flex flex-col items-center justify-center relative overflow-hidden">
+<span class="text-secondary font-bold text-6xl">{{ active_percentage }}%</span>
+<span class="text-on-surface-variant font-medium mt-2">من الموظفين حاضرين اليوم</span>
+<div class="w-full bg-surface-container-high rounded-full h-4 mt-8 max-w-md overflow-hidden">
+  <div class="bg-secondary h-4 rounded-full" style="width: {{ active_percentage }}%"></div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Feed -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 flex flex-col h-[400px] overflow-hidden">
+<div class="p-6 border-b border-outline-variant/15 pb-4">
+<h3 class="text-lg font-bold font-headline text-on-surface">أحدث النشاطات</h3>
+</div>
+<div class="p-6 flex-1 overflow-y-auto flex flex-col gap-6">
+{% for activity in activities %}
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-sm">{{ activity.icon }}</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">{{ activity.text }}</p>
+<p class="text-xs text-outline mt-2">{{ activity.timestamp }}</p>
+</div>
+</div>
+{% else %}
+<p class="text-sm text-on-surface-variant">لا توجد نشاطات جديدة.</p>
+{% endfor %}
+</div>
+</div>
+</div>
+
+</div>
+</main>
+</body></html>

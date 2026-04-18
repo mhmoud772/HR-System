@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8003:8003"
+    volumes:
+      - hr_data:/app
+    restart: unless-stopped
+
+volumes:
+  hr_data:
